@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Physics Master - Ultimate Fast Edition</title>
+    
+    <script>
+        window.MathJax = {
+            tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] },
+            svg: { fontCache: 'global' },
+            options: { enableMenu: false }
+        };
+    </script>
+    <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js">
+    </script>
+
+    <style>
+        :root {
+            --bg-color: #e0e7ff; /* Light indigo bg */
+            --glass-bg: rgba(255, 255, 255, 0.5);
+            --text-color: #1e293b;
+            --accent: #4f46e5; /* Indigo */
+            --card-border: rgba(255, 255, 255, 0.3);
+            --nav-bg: rgba(255, 255, 255, 0.8);
+            --shadow: 0 4px 15px rgba(0,0,0,0.03);
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #0f172a;
+            --glass-bg: rgba(30, 41, 59, 0.5);
+            --text-color: #f1f5f9;
+            --accent: #a5b4fc; /* Light indigo */
+            --card-border: rgba(255, 255, 255, 0.08);
+            --nav-bg: rgba(15, 23, 42, 0.8);
+            --shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; scroll-behavior: smooth; }
+
+        body {
+            background: var(--bg-color);
+            color: var(--text-color);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            line-height: 1.5;
+            transition: background 0.3s ease;
+            transform: translateZ(0); /* Optimize rendering */
+            padding-bottom: 60px; /* Space for footer */
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--nav-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--card-border);
+            padding: 10px 0;
+            box-shadow: var(--shadow);
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 15px 10px;
+        }
+
+        .brand { font-weight:bold; font-size: 1.2rem; color: var(--accent); }
+
+        .theme-btn-top {
+            background: var(--glass-bg);
+            color: var(--text-color);
+            border: 1px solid var(--card-border);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .theme-btn-top:hover { background: var(--accent); color: white; }
+
+        .nav-scroll {
+            display: flex;
+            overflow-x: auto;
+            white-space: nowrap;
+            padding: 5px 10px 5px;
+            gap: 8px;
+            scrollbar-width: none; /* Firefox */
+        }
+        .nav-scroll::-webkit-scrollbar { display: none; } /* Chrome/Safari */
+
+        .nav-btn {
+            background: var(--glass-bg);
+            color: var(--text-color);
+            border: 1px solid var(--card-border);
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 13px;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: 0.2s;
+        }
+        .nav-btn:hover { background: var(--accent); color: white; }
+
+        .container { max-width: 900px; margin: 20px auto; padding: 0 15px; }
+
+        /* Light Glassmorphism Card */
+        .card {
+            background: var(--glass-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 25px;
+            backdrop-filter: blur(5px); /* Minimal blur for speed */
+            -webkit-backdrop-filter: blur(5px);
+            box-shadow: var(--shadow);
+            will-change: transform; /* Hardware acceleration */
+        }
+
+        h2 { color: var(--accent); font-size: 1.25rem; margin-top: 0; border-bottom: 1px solid var(--card-border); padding-bottom: 10px; margin-bottom: 15px; }
+
+        .eq-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 10px; }
+
+        .eq-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            background: rgba(128,128,128,0.03);
+            border-radius: 8px;
+        }
+
+        .eq-info { font-size: 14px; font-weight: 500; width: 45%; color: var(--text-color); opacity: 0.9; }
+        .eq-math { width: 55%; text-align: right; font-size: 1.1rem; }
+
+        footer {
+            text-align: center;
+            padding: 15px;
+            font-size: 12px;
+            opacity: 0.8;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            background: var(--nav-bg);
+            backdrop-filter: blur(5px);
+            border-top: 1px solid var(--card-border);
+            z-index: 90;
+        }
+        
+        footer a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: bold;
+        }
+        footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-top">
+        <div class="brand">A/L Physics Hub</div>
+        <button class="theme-btn-top" onclick="toggleTheme()" aria-label="Toggle Theme">🌓 Theme</button>
+    </div>
+    <div class="nav-scroll">
+        <button class="nav-btn" onclick="scrollToSec('m1')">මිනුම්</button>
+        <button class="nav-btn" onclick="scrollToSec('m2')">යාන්ත්‍ර විද්‍යාව</button>
+        <button class="nav-btn" onclick="scrollToSec('m3')">පදාර්ථ ගුණ</button>
+        <button class="nav-btn" onclick="scrollToSec('m4')">තරංග & ආලෝකය</button>
+        <button class="nav-btn" onclick="scrollToSec('m5')">තාපය</button>
+        <button class="nav-btn" onclick="scrollToSec('m6')">ක්ෂේත්‍ර</button>
+        <button class="nav-btn" onclick="scrollToSec('m7')">විද්‍යුතය</button>
+        <button class="nav-btn" onclick="scrollToSec('m8')">නවීන භෞතික</button>
+    </div>
+</header>
+
+<div class="container">
+    
+    <section id="m1" class="card">
+        <h2>01. ඒකක හා මිනුම්</h2>
+        <div class="eq-grid">
+            <div class="eq-row"><span class="eq-info">වර්නියර් මිනුම</span><span class="eq-math">$$LC = \frac{1 \text{ MSD}}{n}$$</span></div>
+            <div class="eq-row"><span class="eq-info">මයික්‍රොමීටර මිනුම</span><span class="eq-math">$$LC = \frac{\text{Pitch}}{n}$$</span></div>
+            <div class="eq-row"><span class="eq-info">ප්‍රතිශත දෝෂය</span><span class="eq-math">$$\frac{\Delta X}{X} \times 100\%$$</span></div>
+        </div>
+    </section>
+
+    <section id="m2" class="card">
+        <h2>02. යාන්ත්‍ර විද්‍යාව</h2>
+        <div class="eq-grid">
+            <div class="eq-row"><span class="eq-info">චලිත සමීකරණ</span><span class="eq-math">$$v = u+at$$ $$s = ut+\frac{1}{2}at^2$$ $$v^2=u^2+2as$$</span></div>
+            <div class="eq-row"><span class="eq-info">නිව්ටන් 2 නියමය</span><span class="eq-math">$$F = ma = \frac{dp}{dt}$$</span></div>
+            <div class="eq-row"><span class="eq-info">ඝර්ෂණය</span><span class="eq-math">$$F_{max} = \mu R$$</span></div>
+            <div class="eq-row"><span class="eq-info">කාර්යය & ශක්තිය</span><span class="eq-math">$$W = Fs\cos\theta$$ $$E_k = \frac{1}{2}mv^2$$ $$E_p = mgh$$</span></div>
+            <div class="eq-row"><span class="eq-info">ක්ෂමතාව</span><span class="eq-math">$$P = \frac{W}{t} = Fv$$</span></div>
+            <div class="eq-row"><span class="eq-info">වෘත්ත චලිතය</span><span class="eq-math">$$\omega = \frac{v}{r}$$ $$a = r\omega^2 = \frac{v^2}{r}$$</span></div>
+            <div class="eq-row"><span class="eq-info">ගුරුත්වාකර්ෂණය</span><span class="eq-math">$$F = \frac{GMm}{r^2}$$ $$g = \frac{GM}{R^2}$$</span></div>
+            <div class="eq-row"><span class="eq-info">භ්‍රමණ චලිතය</span><span class="eq-math">$$\tau = I\alpha$$ $$L = I\omega$$ $$E_k = \frac{1}{2}I\omega^2$$</span></div>
+        </div>
+    </section>
+
+    <section id="m3" class="card">
+        <h2>03. පදාර්ථයේ යාන්ත්‍රික ගුණ</h2>
+        <div class="eq-grid">
+            <div class="eq-row"><span class="eq-info">ප්‍රත්‍යාස්ථතාව</span><span class="eq-math">$$Y = \frac{F/A}{e/l} = \frac{Fl}{Ae}$$</span></div>
+            <div class="eq-row"><span class="eq-info">ස්ථිති-හයිඩ්‍රොලික්</span><span class="eq-math">$$P = h\rho g$$ $$U = V\rho g \text{ (ආකිමිඩිස්)}$$</span></div>
+            <div class="eq-row"><span class="eq-info">පෘෂ්ඨික ආතතිය</span><span class="eq-math">$$T = F/l$$ $$\Delta P = 2T/r \text{ (බුබුල: } 4T/r)$$</span></div>
+            <div class="eq-row"><span class="eq-info">කේශාකර්ෂණය</span><span class="eq-math">$$h = \frac{2T\cos\theta}{r\rho g}$$</span></div>
+            <div class="eq-row"><span class="eq-info">දුස්ස්‍රාවිතාව (Stokes)</span><span class="eq-math">$$F = 6\pi\eta rv$$</span></div>
+            <div class="eq-row"><span class="eq-info">බර්නුලි සමීකරණය</span><span class="eq-math">$$P + \frac{1}{2}\rho v^2 + \rho gh = \text{const}$$</span></div>
+        </div>
+    </section>
+
+    <section id="m4" class="card">
+        <h2>04. දෝලන, තරංග හා ආලෝකය</h2>
+        <div class="eq-grid">
+            <div class="eq-row"><span class="eq-info">සරල අනුවර්තී (SHM)</span><span class="eq-math">$$a = -\omega^2 x$$ $$T = 2\pi\sqrt{m/k}$$ $$T = 2\pi\sqrt{l/g}$$</span></div>
+            <div class="eq-row"><span class="eq-info">තරංග ප්‍රවේගය</span><span class="eq-math">$$v = f\lambda$$ $$v = \sqrt{T/\mu} \text{ (තන්තුවක)}$$</span></div>
+            <div class="eq-row"><span class="eq-info">ඩොප්ලර් ආචරණය</span><span class="eq-math">$$f_o = f_s \left( \frac{v \pm v_o}{v \mp v_s} \right)$$</span></div>
+            <div class="eq-row"><span class="eq-info">ආලෝක වර්තනය</span><span class="eq-math">$$n_1 \sin\theta_1 = n_2 \sin\theta_2$$ $$n = c/v$$</span></div>
+            <div class="eq-row"><span class="eq-info">කාච/දර්පණ</span><span class="eq-math">$$\frac{1}{v} + \frac{1}{u} = \frac{1}{f}$$ $$m = v/u$$</span></div>
+            <div class="eq-row"><span class="eq-info">ප්‍රිස්ම</span><span class="eq-math">$$A = r_1+r_2$$ $$d = i_1+i_2-A$$</span></div>
+        </div>
+    </section>
+
+    <section id="m5" class="card">
+        <h2>05. තාපය (Thermal Physics)</h2>
+        <div class="eq-grid">
+            <div class="eq-row"><span class="eq-info">තාප ප්‍රමාණය</span><span class="eq-math">$$Q = mc\Delta\theta$$ $$Q = mL$$</span></div>
+            <div class="eq-row"><span class="eq-info">ප්‍රසාරණය</span><span class="eq-math">$$\Delta l = l_0 \alpha \Delta\theta$$ $$\Delta V = V_0 \gamma \Delta\theta$$</span></div>
+            <div class="eq-row"><span class="eq-info">පරමාදර්ශී වායු</span><span class="eq-math">$$PV = nRT$$ $$P = \frac{1}{3}\rho \bar{c^2}$$</span></div>
+            <div class="eq-row"><span class="eq-info">තාපගති විද්‍යාව</span><span class="eq-math">$$\Delta Q = \Delta U + \Delta W$$ $$W = P\Delta V$$</span></div>
+            <div class="eq-row"><span class="eq-info">තාප සන්නායකතාව</span><span class="eq-math">$$\frac{dQ}{dt} = kA\frac{d\theta}{dx}$$</span></div>
+        </div>
+    </section>
+
+    <section id="m6" class="card">
+        <h2>06. විද්‍යුත්, චුම්භක ක්ෂේත්‍ර</h2>
+        <div class="eq-grid">
+            <div class="eq-row"><span class="eq-info">කූලෝම් නියම</span><span class="eq-math">$$F = \frac{1}{4\pi\epsilon_0} \frac{q_1q_2}{r^2}$$</span></div>
+            <div class="eq-row"><span class="eq-info">ක්ෂේත්‍ර තීව්‍රතාව/විභවය</span><span class="eq-math">$$E = F/q$$ $$E = -\Delta V/\Delta d$$ $$V = \frac{Q}{4\pi\epsilon_0 r}$$</span></div>
+            <div class="eq-row"><span class="eq-info">චුම්භක බලය</span><span class="eq-math">$$F = BIl\sin\theta$$ $$F = Bqv\sin\theta$$</span></div>
+            <div class="eq-row"><span class="eq-info">ප්‍රේරණය (Faraday)</span><span class="eq-math">$$E = -N\frac{d\Phi}{dt}$$ $$\Phi = BA\cos\theta$$</span></div>
+        </div>
+    </section>
+
+    <section id="m7" class="card">
+        <h2>07. ධාරා විද්‍යුතය & ධාරිතාව</h2>
+        <div class="eq-grid">
+            <div class="eq-row"><span class="eq-info">ඕම් නියමය & බලය</span><span class="eq-math">$$V = IR$$ $$P = VI = I^2R$$</span></div>
+            <div class="eq-row"><span class="eq-info">ප්‍රතිරෝධය</span><span class="eq-math">$$R = \rho l/A$$ $$R_t = R_0(1+\alpha\theta)$$</span></div>
+            <div class="eq-row"><span class="eq-info">කර්චොෆ් නියම</span><span class="eq-math">$$\sum I = 0 \text{ (KCL)}$$ $$\sum E = \sum IR \text{ (KVL)}$$</span></div>
+            <div class="eq-row"><span class="eq-info">ධාරිතාව</span><span class="eq-math">$$Q = CV$$ $$C = \frac{\epsilon_0 \epsilon_r A}{d}$$ $$E = \frac{1}{2}CV^2$$</span></div>
+            <div class="eq-row"><span class="eq-info">ප්‍රත්‍යාවර්ත ධාරාව (AC)</span><span class="eq-math">$$V_{rms} = V_0/\sqrt{2}$$ $$I_{rms} = I_0/\sqrt{2}$$</span></div>
+        </div>
+    </section>
+
+    <section id="m8" class="card">
+        <h2>08. නවීන භෞතික විද්‍යාව</h2>
+        <div class="eq-grid">
+            <div class="eq-row"><span class="eq-info">ක්වොන්ටම් ශක්තිය</span><span class="eq-math">$$E = hf = hc/\lambda$$</span></div>
+            <div class="eq-row"><span class="eq-info">ප්‍රකාශ විද්‍යුත්</span><span class="eq-math">$$hf = \Phi + \frac{1}{2}mv^2_{max}$$ $$\Phi = hf_0$$</span></div>
+            <div class="eq-row"><span class="eq-info">ස්කන්ධ-ශක්ති</span><span class="eq-math">$$E = mc^2$$</span></div>
+            <div class="eq-row"><span class="eq-info">න්‍යෂ්ටික විකිරණය</span><span class="eq-math">$$N = N_0 e^{-\lambda t}$$ $$A = \lambda N$$ $$T_{1/2} = \frac{0.693}{\lambda}$$</span></div>
+        </div>
+    </section>
+
+</div>
+
+<footer>
+    Site created by <a href="https://www.instagram.com/nilusha_id/" target="_blank">Nilusha</a>
+</footer>
+
+<script>
+    function toggleTheme() {
+        document.body.hasAttribute('data-theme') ? 
+        document.body.removeAttribute('data-theme') : 
+        document.body.setAttribute('data-theme', 'dark');
+    }
+
+    function scrollToSec(id) {
+        const headerHeight = document.querySelector('header').offsetHeight;
+        const element = document.getElementById(id);
+        const y = element.getBoundingClientRect().top + window.pageYOffset - headerHeight - 10;
+        window.scrollTo({top: y, behavior: 'smooth'});
+    }
+</script>
+
+</body>
+</html>
